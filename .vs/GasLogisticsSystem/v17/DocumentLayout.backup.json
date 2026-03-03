@@ -1,0 +1,480 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\driversviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\driversviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\vehiclesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\vehiclesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\counterpartiesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\counterpartiesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\views\\vehiclesview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\vehiclesview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\driversview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\driversview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\views\\vehiclesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\vehiclesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\views\\driversview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\driversview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\views\\counterpartiesview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\counterpartiesview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\views\\counterpartiesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\counterpartiesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|c:\\users\\nexus\\source\\repos\\gaslogisticssystem\\viewmodels\\routesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\routesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\completerequestdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\completerequestdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\completerequestdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\completerequestdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\routesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\routesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\requestsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\requestsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\models\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:models\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\requestsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\requestsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\views\\requestsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E2FE3B6C-DC31-4710-9974-5512CFAEAC6C}|GasLogisticsSystem.csproj|solutionrelative:views\\requestsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 16,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DriversView.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\DriversView.xaml",
+              "RelativeDocumentMoniker": "Views\\DriversView.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\DriversView.xaml",
+              "RelativeToolTip": "Views\\DriversView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T17:15:16.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VehiclesView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\VehiclesView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\VehiclesView.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\VehiclesView.xaml.cs",
+              "RelativeToolTip": "Views\\VehiclesView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T17:14:59.68Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VehiclesView.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\VehiclesView.xaml",
+              "RelativeDocumentMoniker": "Views\\VehiclesView.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\VehiclesView.xaml",
+              "RelativeToolTip": "Views\\VehiclesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T17:14:44.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CounterpartiesView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CounterpartiesView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\CounterpartiesView.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CounterpartiesView.xaml.cs",
+              "RelativeToolTip": "Views\\CounterpartiesView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T17:11:18.923Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CounterpartiesView.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CounterpartiesView.xaml",
+              "RelativeDocumentMoniker": "Views\\CounterpartiesView.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CounterpartiesView.xaml",
+              "RelativeToolTip": "Views\\CounterpartiesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T17:04:33.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "RoutesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RoutesViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\RoutesViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RoutesViewModel.cs",
+              "RelativeToolTip": "ViewModels\\RoutesViewModel.cs",
+              "ViewState": "AgIAAH4CAAAAAAAAAAAUwIUCAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:13:14.755Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CompleteRequestDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CompleteRequestDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\CompleteRequestDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CompleteRequestDialog.xaml.cs",
+              "RelativeToolTip": "Views\\CompleteRequestDialog.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:54:18.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CompleteRequestDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CompleteRequestDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\CompleteRequestDialog.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\CompleteRequestDialog.xaml",
+              "RelativeToolTip": "Views\\CompleteRequestDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T12:54:02.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "RoutesView.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RoutesView.xaml",
+              "RelativeDocumentMoniker": "Views\\RoutesView.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RoutesView.xaml",
+              "RelativeToolTip": "Views\\RoutesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T12:51:58.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Services\\AuthService.cs",
+              "RelativeToolTip": "Services\\AuthService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAADwv3QAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:26:52.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoginWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\LoginWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\LoginWindow.xaml.cs",
+              "RelativeToolTip": "Views\\LoginWindow.xaml.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAmwE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:23:02.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "LoginWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\LoginWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\LoginWindow.xaml",
+              "RelativeToolTip": "Views\\LoginWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-02T12:22:58.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Request.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Models\\Request.cs",
+              "RelativeDocumentMoniker": "Models\\Request.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Models\\Request.cs",
+              "RelativeToolTip": "Models\\Request.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwCAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:12:21.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BooleanToVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Converters\\BooleanToVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "Converters\\BooleanToVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Converters\\BooleanToVisibilityConverter.cs",
+              "RelativeToolTip": "Converters\\BooleanToVisibilityConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:08:03.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DriversViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\DriversViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DriversViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\DriversViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DriversViewModel.cs",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAqwB8BAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:04:59.147Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CounterpartiesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\CounterpartiesViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\CounterpartiesViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\CounterpartiesViewModel.cs",
+              "RelativeToolTip": "ViewModels\\CounterpartiesViewModel.cs",
+              "ViewState": "AgIAANYAAAAAAAAAAAAiwPcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:04:35.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:02:25.625Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VehiclesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\VehiclesViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\VehiclesViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\VehiclesViewModel.cs",
+              "RelativeToolTip": "ViewModels\\VehiclesViewModel.cs",
+              "ViewState": "AgIAAPUAAAAAAAAAAAAiwB0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T15:21:56.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RequestsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RequestsViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\RequestsViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RequestsViewModel.cs",
+              "RelativeToolTip": "ViewModels\\RequestsViewModel.cs",
+              "ViewState": "AgIAAKcBAAAAAAAAAAAwwMwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:01:22.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAAwCEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:01:02.599Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAuwIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T12:00:47.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DatabaseService.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Services\\DatabaseService.cs",
+              "RelativeDocumentMoniker": "Services\\DatabaseService.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Services\\DatabaseService.cs",
+              "RelativeToolTip": "Services\\DatabaseService.cs",
+              "ViewState": "AgIAALQDAAAAAAAAAAAIwNUDAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T15:03:00.198Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DriversView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\DriversView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\DriversView.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\DriversView.xaml.cs",
+              "RelativeToolTip": "Views\\DriversView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T11:18:26.213Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "RequestsView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RequestsView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\RequestsView.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RequestsView.xaml.cs",
+              "RelativeToolTip": "Views\\RequestsView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T09:52:00.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\App.xaml.cs",
+              "RelativeDocumentMoniker": "App.xaml.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\App.xaml.cs",
+              "RelativeToolTip": "App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T09:21:11.605Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "RequestsView.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RequestsView.xaml",
+              "RelativeDocumentMoniker": "Views\\RequestsView.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\RequestsView.xaml",
+              "RelativeToolTip": "Views\\RequestsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-01T06:26:56.858Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "RelayCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RelayCommand.cs",
+              "RelativeDocumentMoniker": "ViewModels\\RelayCommand.cs",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\ViewModels\\RelayCommand.cs",
+              "RelativeToolTip": "ViewModels\\RelayCommand.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAqwAcAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T06:26:30.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Nexus\\source\\repos\\GasLogisticsSystem\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-01T06:08:35.65Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

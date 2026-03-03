@@ -1,0 +1,152 @@
+﻿<UserControl x:Class="GasLogisticsSystem.Views.RoutesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и статистика -->
+        <Border Grid.Row="0" Background="#2c3e50" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Маршруты доставки" 
+                           FontSize="18" FontWeight="Bold" Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Border Background="#3498db" Padding="8,3" Margin="3" CornerRadius="3">
+                        <TextBlock Text="{Binding TotalRoutes, Mode=OneWay, FallbackValue=0}" 
+                                   Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <Border Background="#f39c12" Padding="8,3" Margin="3" CornerRadius="3">
+                        <TextBlock Text="{Binding ActiveRoutes, Mode=OneWay, FallbackValue=0}" 
+                                   Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <Border Background="#2ecc71" Padding="8,3" Margin="3" CornerRadius="3">
+                        <TextBlock Text="{Binding CompletedRoutes, Mode=OneWay, FallbackValue=0}" 
+                                   Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <Border Background="#e74c3c" Padding="8,3" Margin="3" CornerRadius="3">
+                        <TextBlock Text="{Binding TotalDistance, Mode=OneWay, StringFormat=N0, FallbackValue=0}" 
+                                   Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель инструментов -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="➕ Создать" Width="80" Height="30" Margin="3"
+                    Command="{Binding CreateRouteCommand}"
+                    Background="#3498db" Foreground="White" BorderThickness="0" />
+            <Button Content="✏️ Изменить" Width="80" Height="30" Margin="3"
+                    Command="{Binding EditRouteCommand}"
+                    Background="#f39c12" Foreground="White" BorderThickness="0" />
+            <Button Content="🗑️ Удалить" Width="80" Height="30" Margin="3"
+                    Command="{Binding DeleteRouteCommand}"
+                    Background="#e74c3c" Foreground="White" BorderThickness="0" />
+            <Button Content="👁️ Детали" Width="80" Height="30" Margin="3"
+                    Command="{Binding ViewRouteDetailsCommand}"
+                    Background="#9b59b6" Foreground="White" BorderThickness="0" />
+            <Button Content="🔄 Обновить" Width="80" Height="30" Margin="3"
+                    Command="{Binding RefreshCommand}"
+                    Background="#2ecc71" Foreground="White" BorderThickness="0" />
+            <Button Content="📊 Отчет" Width="80" Height="30" Margin="3"
+                    Command="{Binding ExportRoutesCommand}"
+                    Background="#e67e22" Foreground="White" BorderThickness="0" />
+            <!-- Стандартные кнопки для других ролей -->
+            <Button Content="👁️ Детали" Width="80" Height="30" Margin="3"
+            Command="{Binding ViewRouteDetailsCommand}"
+            Background="#9b59b6" Foreground="White" BorderThickness="0"/>
+
+            <!-- Кнопки для водителя -->
+            <Button Content="🚀 Начать маршрут" Width="120" Height="30" Margin="3"
+            Command="{Binding StartRouteCommand}"
+            Background="#3498db" Foreground="White" BorderThickness="0"
+            />
+
+            <Button Content="✅ Завершить маршрут" Width="130" Height="30" Margin="3"
+            Command="{Binding CompleteRouteCommand}"
+            Background="#2ecc71" Foreground="White" BorderThickness="0"
+            />
+        </StackPanel>
+
+        <!-- Фильтры -->
+        <Border Grid.Row="2" Background="#ecf0f1" Padding="10" Margin="0,0,0,10" CornerRadius="3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="С:" VerticalAlignment="Center" Margin="3"/>
+                <DatePicker Grid.Column="1" SelectedDate="{Binding StartDate}" Margin="3" Height="30"/>
+
+                <TextBlock Grid.Column="2" Text="По:" VerticalAlignment="Center" Margin="3"/>
+                <DatePicker Grid.Column="3" SelectedDate="{Binding EndDate}" Margin="3" Height="30"/>
+
+                <CheckBox Grid.Column="4" Content="Только активные" 
+                          IsChecked="{Binding ShowOnlyActive}" 
+                          VerticalAlignment="Center" Margin="10,3"/>
+
+                <TextBox Grid.Column="5" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="3" Height="30" Padding="5" ToolTip="Поиск по названию"/>
+
+                <Button Grid.Column="6" Content="Применить фильтр" 
+                        Command="{Binding ApplyFilterCommand}"
+                        Background="#3498db" Foreground="White" BorderThickness="0" 
+                        Height="30" Width="100" Margin="3" />
+            </Grid>
+        </Border>
+
+        <!-- Таблица маршрутов -->
+        <DataGrid Grid.Row="3" 
+                  ItemsSource="{Binding FilteredRoutes}"
+                  SelectedItem="{Binding SelectedRoute}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="#f8f9fa"
+                  RowHeight="40"
+                  BorderThickness="1"
+                  BorderBrush="#bdc3c7">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="90"/>
+                <DataGridTextColumn Header="Расстояние" Binding="{Binding DistanceKm, StringFormat=N1}" Width="80"/>
+                <DataGridTextColumn Header="Точек" Binding="{Binding RequestIds.Count}" Width="60"/>
+
+                <!-- Статус с цветом -->
+                <DataGridTemplateColumn Header="Статус" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding StatusColor}" 
+                                    CornerRadius="3" Padding="5,2" Margin="2">
+                                <TextBlock Text="{Binding StatusDisplay}" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontWeight="SemiBold"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
