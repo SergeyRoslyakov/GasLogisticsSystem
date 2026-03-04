@@ -4,13 +4,10 @@ using System.Linq;
 
 namespace GasLogisticsSystem.Services
 {
-    /// <summary>
-    /// Service for route optimization calculations
-    /// </summary>
     public class RoutingService
     {
         private const double EarthRadiusKm = 6371.0;
-        private const double RoadFactor = 1.3; // Factor to convert straight line to road distance
+        private const double RoadFactor = 1.3; // Коэффициент извилистости дорог
 
         public class Point
         {
@@ -19,11 +16,11 @@ namespace GasLogisticsSystem.Services
             public double Longitude { get; set; }
             public double Volume { get; set; }
             public bool IsUrgent { get; set; }
-            public int Priority { get; set; } // Higher priority = more important
+            public int Priority { get; set; } // Чем выше, тем важнее
         }
 
         /// <summary>
-        /// Calculate distance between two points using Haversine formula
+        /// Расчет расстояния между двумя точками по формуле гаверсинуса
         /// </summary>
         public double CalculateDistance(double lat1, double lon1, double lat2, double lon2)
         {
@@ -44,36 +41,18 @@ namespace GasLogisticsSystem.Services
         }
 
         /// <summary>
-        /// Calculate total distance for a sequence of points
-        /// </summary>
-        public double CalculateTotalDistance(List<Point> points, List<int> order)
-        {
-            if (points.Count < 2) return 0;
-
-            double total = 0;
-            for (int i = 0; i < order.Count - 1; i++)
-            {
-                var p1 = points.First(p => p.Id == order[i]);
-                var p2 = points.First(p => p.Id == order[i + 1]);
-                total += CalculateDistance(p1.Latitude, p1.Longitude, p2.Latitude, p2.Longitude);
-            }
-
-            // Return to start? Not needed for delivery routes
-            return total;
-        }
-
-        /// <summary>
-        /// Optimize route using Nearest Neighbor algorithm with priority
+        /// Оптимизация маршрута с использованием алгоритма ближайшего соседа
+        /// с учетом приоритетов
         /// </summary>
         public List<int> OptimizeRoute(List<Point> points, double? maxVolume = null)
         {
-            if (points.Count == 0) return new List<int>();
+            if (points == null || points.Count == 0) return new List<int>();
             if (points.Count == 1) return new List<int> { points[0].Id };
 
             var unvisited = points.ToList();
             var route = new List<int>();
 
-            // Start with the highest priority point
+            // Начинаем с точки с наивысшим приоритетом
             Point current = unvisited.OrderByDescending(p => p.Priority)
                                      .ThenBy(p => p.IsUrgent ? 0 : 1)
                                      .First();
@@ -84,28 +63,27 @@ namespace GasLogisticsSystem.Services
 
             while (unvisited.Any())
             {
-                // Find nearest unvisited point
                 Point nearest = null;
                 double minDistance = double.MaxValue;
 
                 foreach (var candidate in unvisited)
                 {
-                    // Check volume constraint
+                    // Проверка ограничения по объему (если задано)
                     if (maxVolume.HasValue && currentVolume + candidate.Volume > maxVolume.Value)
                     {
-                        continue; // Skip if would exceed capacity
+                        continue;
                     }
 
                     var distance = CalculateDistance(
                         current.Latitude, current.Longitude,
                         candidate.Latitude, candidate.Longitude);
 
-                    // Adjust distance based on priority (urgent points get "closer")
+                    // Корректировка расстояния с учетом приоритета
                     double adjustedDistance = distance;
                     if (candidate.IsUrgent)
-                        adjustedDistance *= 0.7; // Urgent points are considered 30% closer
+                        adjustedDistance *= 0.7; // Срочные точки "ближе"
                     if (candidate.Priority > 0)
-                        adjustedDistance *= (1.0 - (candidate.Priority * 0.1)); // Priority reduces effective distance
+                        adjustedDistance *= (1.0 - (candidate.Priority * 0.1));
 
                     if (adjustedDistance < minDistance)
                     {
@@ -114,9 +92,9 @@ namespace GasLogisticsSystem.Services
                     }
                 }
 
-                // If no point found due to volume constraint, start new route
                 if (nearest == null)
                 {
+                    // Если не нашли точку из-за ограничений, начинаем новый маршрут
                     break;
                 }
 
@@ -126,16 +104,17 @@ namespace GasLogisticsSystem.Services
                 unvisited.Remove(nearest);
             }
 
-            return route;
+            // Улучшение маршрута методом 2-opt
+            return ImproveRoute(points, route);
         }
 
         /// <summary>
-        /// 2-opt optimization to improve existing route
+        /// Улучшение маршрута методом 2-opt
         /// </summary>
-        public List<int> ImproveRoute(List<Point> points, List<int> initialOrder)
+        private List<int> ImproveRoute(List<Point> points, List<int> initialOrder)
         {
             var bestOrder = new List<int>(initialOrder);
-            var improved = true;
+            bool improved = true;
 
             while (improved)
             {
@@ -144,11 +123,9 @@ namespace GasLogisticsSystem.Services
                 {
                     for (int j = i + 1; j < bestOrder.Count - 1; j++)
                     {
-                        // Reverse segment between i and j
                         var newOrder = new List<int>(bestOrder);
                         newOrder.Reverse(i, j - i + 1);
 
-                        // Calculate new total distance
                         double newDistance = CalculateTotalDistance(points, newOrder);
                         double currentDistance = CalculateTotalDistance(points, bestOrder);
 
@@ -162,6 +139,23 @@ namespace GasLogisticsSystem.Services
             }
 
             return bestOrder;
+        }
+
+        /// <summary>
+        /// Расчет общей длины маршрута
+        /// </summary>
+        public double CalculateTotalDistance(List<Point> points, List<int> order)
+        {
+            if (order == null || order.Count < 2) return 0;
+
+            double total = 0;
+            for (int i = 0; i < order.Count - 1; i++)
+            {
+                var p1 = points.First(p => p.Id == order[i]);
+                var p2 = points.First(p => p.Id == order[i + 1]);
+                total += CalculateDistance(p1.Latitude, p1.Longitude, p2.Latitude, p2.Longitude);
+            }
+            return total;
         }
     }
 }

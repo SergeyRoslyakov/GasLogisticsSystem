@@ -32,16 +32,15 @@
         <Label Grid.Row="0" Grid.Column="0" Content="Контрагент:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
         <ComboBox Grid.Row="0" Grid.Column="1" 
-                  ItemsSource="{Binding Counterparties}"
-                  DisplayMemberPath="Name"
-                  SelectedItem="{Binding SelectedCounterparty}"
-                  Margin="0,5,0,5" 
-                  Height="35" 
-                  Padding="8,5"
-                  FontSize="14"
-                  VerticalContentAlignment="Center"/>
+          ItemsSource="{Binding Counterparties}"
+          DisplayMemberPath="Name"  
+            SelectedItem="{Binding SelectedCounterparty, Mode=TwoWay}"
+          Margin="0,5,0,5" 
+          Height="35" 
+          FontSize="14"
+          VerticalContentAlignment="Center"/>
 
-        <!-- Желаемая дата поставки -->
+            <!-- Желаемая дата поставки -->
         <Label Grid.Row="1" Grid.Column="0" Content="Дата поставки:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
         <DatePicker Grid.Row="1" Grid.Column="1" 

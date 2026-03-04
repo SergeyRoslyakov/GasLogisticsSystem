@@ -1,8 +1,8 @@
 ﻿<Window x:Class="GasLogisticsSystem.Views.RouteDialogWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Маршрут" 
-        Height="550" Width="550"
+        Title="Создание/редактирование маршрута" 
+        Height="650" Width="650"
         WindowStartupLocation="CenterOwner"
         WindowStyle="SingleBorderWindow"
         ResizeMode="NoResize"
@@ -16,19 +16,20 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="120"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
         <!-- Название маршрута -->
         <Label Grid.Row="0" Grid.Column="0" Content="Название:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
-        <TextBox Grid.Row="0" Grid.Column="1" 
+        <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
                  Text="{Binding Route.Name, UpdateSourceTrigger=PropertyChanged}"
                  Margin="0,5,0,5" 
                  Height="35" 
@@ -39,7 +40,7 @@
         <!-- Дата -->
         <Label Grid.Row="1" Grid.Column="0" Content="Дата:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
-        <DatePicker Grid.Row="1" Grid.Column="1" 
+        <DatePicker Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                     SelectedDate="{Binding Route.Date}"
                     Margin="0,5,0,5" 
                     Height="35" 
@@ -49,7 +50,7 @@
         <!-- Транспорт -->
         <Label Grid.Row="2" Grid.Column="0" Content="Транспорт:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
-        <ComboBox Grid.Row="2" Grid.Column="1" 
+        <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
                   ItemsSource="{Binding Vehicles}"
                   DisplayMemberPath="FullName"
                   SelectedItem="{Binding SelectedVehicle}"
@@ -62,7 +63,7 @@
         <!-- Водитель -->
         <Label Grid.Row="3" Grid.Column="0" Content="Водитель:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
-        <ComboBox Grid.Row="3" Grid.Column="1" 
+        <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
                   ItemsSource="{Binding Drivers}"
                   DisplayMemberPath="FullName"
                   SelectedItem="{Binding SelectedDriver}"
@@ -75,7 +76,7 @@
         <!-- Статус -->
         <Label Grid.Row="4" Grid.Column="0" Content="Статус:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
-        <ComboBox Grid.Row="4" Grid.Column="1" 
+        <ComboBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
                   ItemsSource="{Binding Statuses}"
                   SelectedItem="{Binding SelectedStatus}"
                   Margin="0,5,0,5" 
@@ -84,47 +85,133 @@
                   FontSize="14"
                   VerticalContentAlignment="Center"/>
 
-        <!-- Расстояние (теперь редактируемое) -->
-        <Label Grid.Row="5" Grid.Column="0" Content="Расстояние (км):" 
+        <!-- Расстояние -->
+        <Label Grid.Row="5" Grid.Column="0" Content="Расстояние:" 
                VerticalAlignment="Center" Margin="0,5,5,5" FontWeight="SemiBold"/>
         <TextBox Grid.Row="5" Grid.Column="1" 
-                 Text="{Binding Route.DistanceKm, StringFormat=N1, UpdateSourceTrigger=PropertyChanged}"
-                 IsReadOnly="False"
-                 Background="White"
+                 Text="{Binding Route.DistanceKm, StringFormat=N1}"
+                 IsReadOnly="True"
+                 Background="#ecf0f1"
                  Margin="0,5,0,5" 
                  Height="35" 
                  Padding="10,8"
                  FontSize="14"
                  VerticalContentAlignment="Center"/>
+        <TextBlock Grid.Row="5" Grid.Column="2" Text="км" 
+                   VerticalAlignment="Center" Margin="5,0,0,0"/>
 
-        <!-- Список заявок (информационно) -->
-        <GroupBox Grid.Row="6" Grid.ColumnSpan="2" Header="Заявки в маршруте" Margin="0,10,0,10" Height="100">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding SelectedRequests}">
-                    <ItemsControl.ItemTemplate>
+        <!-- Доступные заявки -->
+        <GroupBox Grid.Row="6" Grid.ColumnSpan="3" Header="Доступные заявки" Margin="0,10,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="150" Height="25" Margin="3" Padding="5"
+                             ToolTip="Поиск по адресу"/>
+
+                    <Button Content="🚀 Оптимизировать" 
+                            Width="120" Height="25" Margin="3"
+                            Background="#f39c12" Foreground="White" BorderThickness="0"
+                            Command="{Binding OptimizeRouteCommand}"
+                            ToolTip="Оптимизировать порядок объезда"/>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" 
+                         ItemsSource="{Binding FilteredAvailableRequests}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="#ecf0f1"
+                         BorderBrush="#bdc3c7"
+                         Height="150">
+                    <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderBrush="#ecf0f1" BorderThickness="0,0,0,1" Padding="5">
-                                <TextBlock Text="{Binding DeliveryAddress}" 
-                                           TextTrimming="CharacterEllipsis"
-                                           ToolTip="{Binding DeliveryAddress}"/>
-                            </Border>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding DeliveryAddress}" Margin="0,0,10,0"/>
+                                <TextBlock Text="(" FontWeight="Normal"/>
+                                <TextBlock Text="{Binding RequestedVolume}" FontWeight="Bold"/>
+                                <TextBlock Text=" м³)" FontWeight="Normal"/>
+                            </StackPanel>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <ContextMenu>
+                                        <MenuItem Header="Добавить в маршрут" 
+                                                  Command="{Binding DataContext.AddRequestCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  CommandParameter="{Binding}"/>
+                                    </ContextMenu>
+                                </Setter.Value>
+                            </Setter>
+                            <EventSetter Event="MouseDoubleClick" Handler="AvailableRequest_MouseDoubleClick"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Grid>
+        </GroupBox>
+
+        <!-- Заявки в маршруте -->
+        <GroupBox Grid.Row="7" Grid.ColumnSpan="3" Header="Заявки в маршруте" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <Button Content="⬆ Вверх" Width="60" Height="25" Margin="3"
+                            Background="#3498db" Foreground="White" BorderThickness="0"
+                            Command="{Binding MoveUpCommand}"
+                            CommandParameter="{Binding SelectedItem, ElementName=SelectedRequestsList}"/>
+
+                    <Button Content="⬇ Вниз" Width="60" Height="25" Margin="3"
+                            Background="#3498db" Foreground="White" BorderThickness="0"
+                            Command="{Binding MoveDownCommand}"
+                            CommandParameter="{Binding SelectedItem, ElementName=SelectedRequestsList}"/>
+
+                    <Button Content="❌ Удалить" Width="70" Height="25" Margin="3"
+                            Background="#e74c3c" Foreground="White" BorderThickness="0"
+                            Command="{Binding RemoveRequestCommand}"
+                            CommandParameter="{Binding SelectedItem, ElementName=SelectedRequestsList}"/>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" 
+                         x:Name="SelectedRequestsList"
+                         ItemsSource="{Binding SelectedRequests}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="White"
+                         BorderBrush="#3498db"
+                         Height="150">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Order}" FontWeight="Bold" Margin="0,0,10,0"/>
+                                <TextBlock Text="{Binding DeliveryAddress}" Margin="0,0,10,0"/>
+                                <TextBlock Text="(" FontWeight="Normal"/>
+                                <TextBlock Text="{Binding RequestedVolume}" FontWeight="Bold"/>
+                                <TextBlock Text=" м³)" FontWeight="Normal"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
         </GroupBox>
 
         <!-- Кнопки -->
-        <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal" 
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="3" Orientation="Horizontal" 
                     HorizontalAlignment="Right" Margin="0,10,0,0">
-            <Button Content="Сохранить" Width="90" Height="35" Margin="5" 
+            <Button Content="💾 Сохранить" Width="90" Height="35" Margin="5" 
                     Click="OkButton_Click"
-                    Background="#3498db"
+                    Background="#2ecc71"
                     Foreground="White"
                     BorderThickness="0"
                     FontSize="14"
                     Cursor="Hand"/>
-            <Button Content="Отмена" Width="90" Height="35" Margin="5" 
+            <Button Content="✖ Отмена" Width="90" Height="35" Margin="5" 
                     Click="CancelButton_Click"
                     Background="#95a5a6"
                     Foreground="White"

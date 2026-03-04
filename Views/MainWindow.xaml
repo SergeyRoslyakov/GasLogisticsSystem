@@ -16,8 +16,8 @@
         <Border Grid.Column="0" Background="#2c3e50">
             <StackPanel>
                 <!-- Логотип -->
-                <Border Width="80" Height="80" Margin="20,20,20,10" HorizontalAlignment="Center">
-                    <Image Source="/Images/gazprom_logo.png" Width="80" Height="80" Stretch="Uniform"/>
+                <Border Width="120" Height="120" Margin="20,20,20,10" HorizontalAlignment="Center">
+                    <Image Source="/Images/gazprom_logo.png" Width="120" Height="120" Stretch="Uniform"/>
                 </Border>
 
                 <TextBlock Text="ГАЗПРОМ" 

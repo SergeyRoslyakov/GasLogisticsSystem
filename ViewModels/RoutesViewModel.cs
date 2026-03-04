@@ -1,13 +1,16 @@
-﻿using System;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows.Input;
-using GasLogisticsSystem.Models;
+﻿using GasLogisticsSystem.Models;
 using GasLogisticsSystem.Services;
 using GasLogisticsSystem.Views;
-using System.Windows;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 
 namespace GasLogisticsSystem.ViewModels
 {
@@ -19,13 +22,14 @@ namespace GasLogisticsSystem.ViewModels
         private ObservableCollection<Vehicle> _vehicles;
         private ObservableCollection<Driver> _drivers;
         private ObservableCollection<Request> _availableRequests;
-        private ObservableCollection<Request> _allRequests; // ДОБАВЛЕНО для хранения всех заявок
+        private ObservableCollection<Request> _allRequests; // Все заявки для проверки статусов
         private Route _selectedRoute;
-        private Request _selectedRequest; // ДОБАВЛЕНО для выбранной заявки
+        private Request _selectedRequest;
         private string _searchText;
         private DateTime _startDate = DateTime.Now.AddDays(-7);
         private DateTime _endDate = DateTime.Now.AddDays(7);
         private bool _showOnlyActive = false;
+        public User CurrentUser => _currentUser;
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
@@ -33,7 +37,6 @@ namespace GasLogisticsSystem.ViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        // КОНСТРУКТОР С 3 ПАРАМЕТРАМИ (используется в MainViewModel)
         public RoutesViewModel(DatabaseService databaseService,
                                 ObservableCollection<Route> routes,
                                 User currentUser)
@@ -44,9 +47,9 @@ namespace GasLogisticsSystem.ViewModels
             _vehicles = new ObservableCollection<Vehicle>();
             _drivers = new ObservableCollection<Driver>();
             _availableRequests = new ObservableCollection<Request>();
-            _allRequests = new ObservableCollection<Request>(); // ИНИЦИАЛИЗАЦИЯ
+            _allRequests = new ObservableCollection<Request>();
 
-            // Инициализация команд с проверкой прав
+            // Основные команды
             CreateRouteCommand = new RelayCommand(async _ => await CreateRouteAsync(),
                 _ => _currentUser.CanCreateRoutes);
             EditRouteCommand = new RelayCommand(async _ => await EditRouteAsync(),
@@ -65,8 +68,8 @@ namespace GasLogisticsSystem.ViewModels
                 _ => CanStartRoute);
             CompleteRouteCommand = new RelayCommand(async _ => await CompleteRoute(),
                 _ => CanCompleteRoute);
-            MarkRequestCompletedCommand = new RelayCommand(async _ => await MarkRequestCompleted(),
-                _ => SelectedRequest != null && SelectedRequest.Status == "InRoute");
+            CompleteRequestCommand = new RelayCommand(async _ => await CompleteRequest(),
+                _ => CanCompleteRequest);
 
             // Загружаем данные
             _ = InitializeAsync();
@@ -102,14 +105,34 @@ namespace GasLogisticsSystem.ViewModels
         public Route SelectedRoute
         {
             get => _selectedRoute;
-            set { _selectedRoute = value; OnPropertyChanged(nameof(SelectedRoute)); }
+            set
+            {
+                _selectedRoute = value;
+                OnPropertyChanged(nameof(SelectedRoute));
+                OnPropertyChanged(nameof(CanStartRoute));
+                OnPropertyChanged(nameof(CanCompleteRoute));
+                OnPropertyChanged(nameof(CanCompleteRequest));
+
+                // При выборе маршрута обновляем список заявок для водителя
+                if (value != null && _currentUser.IsDriver)
+                {
+                    LoadRequestsForSelectedRoute();
+                }
+            }
         }
 
         public Request SelectedRequest
         {
             get => _selectedRequest;
-            set { _selectedRequest = value; OnPropertyChanged(nameof(SelectedRequest)); }
+            set
+            {
+                _selectedRequest = value;
+                OnPropertyChanged(nameof(SelectedRequest));
+                OnPropertyChanged(nameof(CanCompleteRequest));
+            }
         }
+
+        public ObservableCollection<Request> RouteRequests { get; set; } = new ObservableCollection<Request>();
 
         public ObservableCollection<Vehicle> Vehicles
         {
@@ -179,6 +202,46 @@ namespace GasLogisticsSystem.ViewModels
         public int CompletedRoutes => _routes.Count(r => r.Status == "Completed");
         public decimal TotalDistance => _routes.Sum(r => r.DistanceKm);
 
+        // Свойства для проверки доступности команд водителя
+        public bool CanStartRoute
+        {
+            get
+            {
+                // Только для водителя
+                if (!_currentUser.IsDriver)
+                {
+                    System.Diagnostics.Debug.WriteLine("CanStartRoute: false - пользователь не водитель");
+                    return false;
+                }
+
+                // Должен быть выбран маршрут
+                if (SelectedRoute == null)
+                {
+                    System.Diagnostics.Debug.WriteLine("CanStartRoute: false - маршрут не выбран");
+                    return false;
+                }
+
+                // Маршрут должен быть в статусе "Сформирован"
+                if (SelectedRoute.Status != "Formed")
+                {
+                    System.Diagnostics.Debug.WriteLine($"CanStartRoute: false - статус маршрута {SelectedRoute.Status}, ожидается Formed");
+                    return false;
+                }
+
+                System.Diagnostics.Debug.WriteLine("CanStartRoute: true - можно начинать маршрут");
+                return true;
+            }
+        }
+
+        public bool CanCompleteRoute => _currentUser.IsDriver &&
+                                         SelectedRoute != null &&
+                                         SelectedRoute.Status == "InProgress" &&
+                                         SelectedRoute.IsAllRequestsCompleted();
+
+        public bool CanCompleteRequest => _currentUser.IsDriver &&
+                                           SelectedRequest != null &&
+                                           SelectedRequest.Status == "InRoute";
+
         // Команды
         public ICommand CreateRouteCommand { get; }
         public ICommand EditRouteCommand { get; }
@@ -188,26 +251,54 @@ namespace GasLogisticsSystem.ViewModels
         public ICommand ApplyFilterCommand { get; }
         public ICommand ExportRoutesCommand { get; }
         public ICommand StartRouteCommand { get; }
+        private ICommand _showRouteRequestsCommand;
+
         public ICommand CompleteRouteCommand { get; }
-        public ICommand MarkRequestCompletedCommand { get; }
-
-        // Свойства для водителя
-        public bool CanStartRoute => _currentUser.IsDriver &&
-                                      SelectedRoute != null &&
-                                      SelectedRoute.Status == "Formed";
-
-        public bool CanCompleteRoute => _currentUser.IsDriver &&
-                                         SelectedRoute != null &&
-                                         SelectedRoute.Status == "InProgress" &&
-                                         AllRequestsCompleted(SelectedRoute);
+        public ICommand CompleteRequestCommand { get; }
 
         // Инициализация - загрузка всех данных
         private async Task InitializeAsync()
         {
             await LoadVehiclesAndDriversAsync();
             await LoadAvailableRequestsAsync();
-            await LoadAllRequestsAsync(); // ЗАГРУЖАЕМ ВСЕ ЗАЯВКИ
+            await LoadAllRequestsAsync();
             await LoadRoutesAsync();
+        }
+
+
+        public void LoadRequestsForSelectedRoute()
+        {
+            if (SelectedRoute == null)
+            {
+                Debug.WriteLine("LoadRequestsForSelectedRoute: SelectedRoute = null");
+                RouteRequests?.Clear();
+                return;
+            }
+
+            if (_allRequests == null)
+            {
+                Debug.WriteLine("LoadRequestsForSelectedRoute: _allRequests = null");
+                return;
+            }
+
+            Debug.WriteLine($"LoadRequestsForSelectedRoute: Маршрут ID={SelectedRoute.Id}, {SelectedRoute.Name}");
+            Debug.WriteLine($"RequestIds: {string.Join(", ", SelectedRoute.RequestIds ?? new List<int>())}");
+
+            var requests = _allRequests.Where(r => SelectedRoute.RequestIds.Contains(r.Id)).ToList();
+            Debug.WriteLine($"Найдено заявок: {requests.Count}");
+
+            RouteRequests.Clear();
+
+            int order = 1;
+            foreach (var request in requests)
+            {
+                Debug.WriteLine($"  Добавляем заявку {order}: ID={request.Id}, Адрес={request.DeliveryAddress}");
+                request.Order = order++;
+                RouteRequests.Add(request);
+            }
+
+            OnPropertyChanged(nameof(RouteRequests));
+            Debug.WriteLine($"RouteRequests.Count после загрузки: {RouteRequests.Count}");
         }
 
         // Загрузка транспорта и водителей
@@ -274,7 +365,7 @@ namespace GasLogisticsSystem.ViewModels
             }
         }
 
-        // Загрузка ВСЕХ заявок (для проверки статусов)
+        // Загрузка всех заявок
         private async Task LoadAllRequestsAsync()
         {
             try
@@ -282,18 +373,17 @@ namespace GasLogisticsSystem.ViewModels
                 await _databaseService.OpenConnectionAsync();
                 var requests = await _databaseService.GetAllRequestsAsync();
 
-                Application.Current.Dispatcher.Invoke(() =>
+                _allRequests.Clear();
+                foreach (var r in requests)
                 {
-                    _allRequests.Clear();
-                    foreach (var r in requests)
-                    {
-                        _allRequests.Add(r);
-                    }
-                });
+                    _allRequests.Add(r);
+                }
+
+                System.Diagnostics.Debug.WriteLine($"LoadAllRequestsAsync: загружено {_allRequests.Count} заявок");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Ошибка загрузки всех заявок: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Ошибка загрузки всех заявок: {ex.Message}");
             }
             finally
             {
@@ -324,6 +414,9 @@ namespace GasLogisticsSystem.ViewModels
                         {
                             route.Driver = _drivers.FirstOrDefault(d => d.Id == route.DriverId.Value);
                         }
+
+                        // Обновляем выполненные заявки
+                        route.UpdateCompletedRequests(_allRequests.ToList());
 
                         _routes.Add(route);
                     }
@@ -362,6 +455,8 @@ namespace GasLogisticsSystem.ViewModels
         }
 
         // Создание маршрута
+        // В RoutesViewModel.cs добавьте или обновите метод CreateRouteAsync:
+
         private async Task CreateRouteAsync()
         {
             if (!_currentUser.CanCreateRoutes)
@@ -389,8 +484,10 @@ namespace GasLogisticsSystem.ViewModels
                         UpdateStats();
                     });
 
-                    MessageBox.Show($"✅ Маршрут '{dialog.Route.Name}' успешно создан", "Успех",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show($"✅ Маршрут '{dialog.Route.Name}' успешно создан\n" +
+                                   $"Расстояние: {dialog.Route.DistanceKm:N1} км\n" +
+                                   $"Заявок в маршруте: {dialog.Route.RequestIds.Count}",
+                                   "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (Exception ex)
                 {
@@ -403,6 +500,8 @@ namespace GasLogisticsSystem.ViewModels
                 }
             }
         }
+
+        // Обновите метод EditRouteAsync аналогично
 
         // Редактирование маршрута
         private async Task EditRouteAsync()
@@ -510,6 +609,14 @@ namespace GasLogisticsSystem.ViewModels
             string driverName = SelectedRoute.Driver != null ?
                 SelectedRoute.Driver.FullName : "Не назначен";
 
+            string requestsInfo = "Нет заявок";
+            if (SelectedRoute.RequestIds != null && SelectedRoute.RequestIds.Any())
+            {
+                var completedCount = SelectedRoute.CompletedRequestsCount;
+                var totalCount = SelectedRoute.TotalRequestsCount;
+                requestsInfo = $"Выполнено: {completedCount} из {totalCount} ({SelectedRoute.ProgressPercentage:F0}%)";
+            }
+
             MessageBox.Show(
                 $"📋 ИНФОРМАЦИЯ О МАРШРУТЕ\n\n" +
                 $"ID: {SelectedRoute.Id}\n" +
@@ -517,7 +624,8 @@ namespace GasLogisticsSystem.ViewModels
                 $"Дата: {SelectedRoute.Date:dd.MM.yyyy}\n" +
                 $"Расстояние: {SelectedRoute.DistanceKm} км\n" +
                 $"Статус: {status}\n" +
-                $"Точек: {SelectedRoute.RequestIds.Count}\n" +
+                $"Точек: {SelectedRoute.TotalRequestsCount}\n" +
+                $"{requestsInfo}\n" +
                 $"Транспорт: {vehicleName}\n" +
                 $"Водитель: {driverName}",
                 "Детали маршрута", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -528,7 +636,7 @@ namespace GasLogisticsSystem.ViewModels
         {
             try
             {
-                var report = new System.Text.StringBuilder();
+                var report = new StringBuilder();
                 report.AppendLine("ОТЧЕТ ПО МАРШРУТАМ");
                 report.AppendLine($"Период: {_startDate:dd.MM.yyyy} - {_endDate:dd.MM.yyyy}");
                 report.AppendLine($"Дата: {DateTime.Now:dd.MM.yyyy HH:mm}");
@@ -545,18 +653,21 @@ namespace GasLogisticsSystem.ViewModels
                     report.AppendLine($"Дата: {route.Date:dd.MM.yyyy}");
                     report.AppendLine($"Расстояние: {route.DistanceKm} км");
                     report.AppendLine($"Статус: {status}");
-                    report.AppendLine($"Точек: {route.RequestIds.Count}");
+                    report.AppendLine($"Точек: {route.TotalRequestsCount}, выполнено: {route.CompletedRequestsCount} ({route.ProgressPercentage:F0}%)");
                     report.AppendLine("-".PadRight(40, '-'));
                 }
 
                 report.AppendLine("=".PadRight(60, '='));
+                report.AppendLine($"ИТОГО:");
                 report.AppendLine($"Всего маршрутов: {FilteredRoutes.Count}");
+                report.AppendLine($"Активных: {ActiveRoutes}");
+                report.AppendLine($"Завершенных: {CompletedRoutes}");
                 report.AppendLine($"Общее расстояние: {TotalDistance} км");
 
                 string fileName = $"Routes_{DateTime.Now:yyyyMMdd_HHmmss}.txt";
                 string filePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), fileName);
 
-                System.IO.File.WriteAllText(filePath, report.ToString());
+                System.IO.File.WriteAllText(filePath, report.ToString(), Encoding.UTF8);
 
                 MessageBox.Show($"✅ Отчет сохранен: {fileName}", "Экспорт",
                     MessageBoxButton.OK, MessageBoxImage.Information);
@@ -569,18 +680,6 @@ namespace GasLogisticsSystem.ViewModels
         }
 
         // Методы для водителя
-
-        // Проверка, что все заявки в маршруте выполнены
-        private bool AllRequestsCompleted(Route route)
-        {
-            if (route?.RequestIds == null || !route.RequestIds.Any())
-                return false;
-
-            var requestsInRoute = _allRequests.Where(r => route.RequestIds.Contains(r.Id));
-            return requestsInRoute.All(r => r.Status == "Completed");
-        }
-
-        // Начать маршрут
         private async Task StartRoute()
         {
             if (SelectedRoute == null) return;
@@ -593,6 +692,8 @@ namespace GasLogisticsSystem.ViewModels
                 try
                 {
                     await _databaseService.OpenConnectionAsync();
+
+                    // Обновляем статус маршрута
                     SelectedRoute.Status = "InProgress";
                     await _databaseService.UpdateRouteAsync(SelectedRoute);
 
@@ -600,15 +701,27 @@ namespace GasLogisticsSystem.ViewModels
                     foreach (var requestId in SelectedRoute.RequestIds)
                     {
                         await _databaseService.UpdateRequestStatusAsync(requestId, "InRoute");
+
+                        // Обновляем в локальной коллекции
+                        var request = _allRequests.FirstOrDefault(r => r.Id == requestId);
+                        if (request != null)
+                        {
+                            request.Status = "InRoute";
+                        }
                     }
 
+                    // Обновляем CompletedRequestIds в маршруте
+                    SelectedRoute.UpdateCompletedRequests(_allRequests.ToList());
+
                     UpdateStats();
-                    MessageBox.Show("Маршрут начат! Следуйте по точкам.", "Успех",
+                    LoadRequestsForSelectedRoute();
+
+                    MessageBox.Show("✅ Маршрут начат! Следуйте по точкам.", "Успех",
                         MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
+                    MessageBox.Show($"❌ Ошибка: {ex.Message}", "Ошибка",
                         MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 finally
@@ -617,42 +730,46 @@ namespace GasLogisticsSystem.ViewModels
                 }
             }
         }
+        public ICommand ShowRouteRequestsCommand
+        {
+            get
+            {
+                if (_showRouteRequestsCommand == null)
+                {
+                    _showRouteRequestsCommand = new RelayCommand(
+                        async param => await ShowRouteRequestsWindow(),
+                        param => SelectedRoute != null
+                    );
+                }
+                return _showRouteRequestsCommand;
+            }
+        }
 
-        // Завершить маршрут
-        private async Task CompleteRoute()
+        private async System.Threading.Tasks.Task ShowRouteRequestsWindow()
         {
             if (SelectedRoute == null) return;
 
-            var result = MessageBox.Show($"Завершить маршрут '{SelectedRoute.Name}'?\n\n" +
-                "Убедитесь, что все заявки выполнены.",
-                "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-            if (result == MessageBoxResult.Yes)
+            try
             {
-                try
-                {
-                    await _databaseService.OpenConnectionAsync();
-                    SelectedRoute.Status = "Completed";
-                    await _databaseService.UpdateRouteAsync(SelectedRoute);
+                // Обновляем список всех заявок перед открытием
+                await LoadAllRequestsAsync();
 
-                    UpdateStats();
-                    MessageBox.Show("Маршрут завершен! Спасибо за работу.", "Успех",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                finally
-                {
-                    _databaseService.CloseConnection();
-                }
+                // Открываем окно с заявками
+                var window = new RouteRequestsWindow(_databaseService, _currentUser, SelectedRoute, _allRequests);
+                window.Owner = Application.Current.MainWindow;
+                window.ShowDialog();
+
+                // После закрытия окна обновляем маршруты (статусы могли измениться)
+                await LoadRoutesAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"❌ Ошибка при открытии заявок: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        // Отметить заявку как выполненную
-        private async Task MarkRequestCompleted()
+        private async Task CompleteRequest()
         {
             if (SelectedRequest == null) return;
 
@@ -664,25 +781,74 @@ namespace GasLogisticsSystem.ViewModels
                 try
                 {
                     await _databaseService.OpenConnectionAsync();
-                    await _databaseService.UpdateRequestAsync(dialog.Request);
 
-                    // Обновляем в коллекции
+                    // Обновляем заявку в БД
+                    await _databaseService.UpdateRequestAsync(SelectedRequest);
+
+                    // Обновляем в коллекции всех заявок
                     var index = _allRequests.IndexOf(SelectedRequest);
-                    _allRequests[index] = dialog.Request;
+                    _allRequests[index] = SelectedRequest;
 
-                    // Обновляем статус в маршруте
-                    var route = _routes.FirstOrDefault(r => r.RequestIds.Contains(SelectedRequest.Id));
-                    if (route != null)
+                    // Обновляем CompletedRequestIds в маршруте
+                    if (SelectedRoute != null)
                     {
-                        // Можно обновить отображение маршрута
+                        SelectedRoute.UpdateCompletedRequests(_allRequests.ToList());
+
+                        // Обновляем маршрут в БД (если нужно сохранять прогресс)
+                        // await _databaseService.UpdateRouteAsync(SelectedRoute);
                     }
 
-                    MessageBox.Show($"✅ Заявка #{SelectedRequest.Id} выполнена", "Успех",
+                    // Обновляем список заявок для текущего маршрута
+                    LoadRequestsForSelectedRoute();
+
+                    // Обновляем отображение
+                    OnPropertyChanged(nameof(FilteredRoutes));
+                    OnPropertyChanged(nameof(CanCompleteRoute));
+
+                    MessageBox.Show($"✅ Заявка #{SelectedRequest.Id} выполнена! Фактический объем: {SelectedRequest.ActualVolume:N2} м³",
+                        "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"❌ Ошибка: {ex.Message}", "Ошибка",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    _databaseService.CloseConnection();
+                }
+            }
+        }
+
+        private async Task CompleteRoute()
+        {
+            if (SelectedRoute == null) return;
+
+            var result = MessageBox.Show($"Завершить маршрут '{SelectedRoute.Name}'?\n\n" +
+                "Все заявки выполнены. Маршрут будет отмечен как завершен.",
+                "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    await _databaseService.OpenConnectionAsync();
+
+                    // Обновляем статус маршрута
+                    SelectedRoute.Status = "Completed";
+                    await _databaseService.UpdateRouteAsync(SelectedRoute);
+
+                    // Обновляем CompletedRequestIds в маршруте (на всякий случай)
+                    SelectedRoute.UpdateCompletedRequests(_allRequests.ToList());
+
+                    UpdateStats();
+
+                    MessageBox.Show("✅ Маршрут завершен! Спасибо за работу.", "Успех",
                         MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
+                    MessageBox.Show($"❌ Ошибка: {ex.Message}", "Ошибка",
                         MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 finally

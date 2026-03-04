@@ -48,6 +48,12 @@ namespace GasLogisticsSystem.Models
             set { _counterpartyId = value; OnPropertyChanged(nameof(CounterpartyId)); }
         }
 
+        private int _order;
+        public int Order
+        {
+            get => _order;
+            set { _order = value; OnPropertyChanged(nameof(Order)); }
+        }
         public DateTime RequestDate
         {
             get => _requestDate;

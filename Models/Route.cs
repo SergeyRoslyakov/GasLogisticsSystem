@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 namespace GasLogisticsSystem.Models
 {
@@ -18,16 +19,19 @@ namespace GasLogisticsSystem.Models
         private DateTime _createdAt;
         private DateTime _updatedAt;
 
-        // Навигационные свойства (не сохраняются в БД, заполняются отдельно)
-        public Vehicle Vehicle { get; set; }
-        public Driver Driver { get; set; }
-        public List<Request> Requests { get; set; } = new List<Request>();
+        // Для хранения выполненных заявок (загружается отдельно)
+        private List<int> _completedRequestIds = new List<int>();
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        // Навигационные свойства
+        public Vehicle Vehicle { get; set; }
+        public Driver Driver { get; set; }
+        public List<Request> Requests { get; set; } = new List<Request>();
 
         public int Id
         {
@@ -74,7 +78,12 @@ namespace GasLogisticsSystem.Models
         public List<int> RequestIds
         {
             get => _requestIds ?? new List<int>();
-            set { _requestIds = value; OnPropertyChanged(nameof(RequestIds)); }
+            set
+            {
+                _requestIds = value;
+                OnPropertyChanged(nameof(RequestIds));
+                OnPropertyChanged(nameof(TotalRequestsCount));
+            }
         }
 
         public string PointsSequence
@@ -93,6 +102,33 @@ namespace GasLogisticsSystem.Models
         {
             get => _updatedAt;
             set { _updatedAt = value; OnPropertyChanged(nameof(UpdatedAt)); }
+        }
+
+        // Список выполненных заявок
+        public List<int> CompletedRequestIds
+        {
+            get => _completedRequestIds;
+            set
+            {
+                _completedRequestIds = value ?? new List<int>();
+                OnPropertyChanged(nameof(CompletedRequestIds));
+                OnPropertyChanged(nameof(CompletedRequestsCount));
+                OnPropertyChanged(nameof(ProgressPercentage));
+            }
+        }
+
+        // ВЫЧИСЛЯЕМЫЕ СВОЙСТВА (только для чтения)
+        public int TotalRequestsCount => RequestIds?.Count ?? 0;
+
+        public int CompletedRequestsCount => CompletedRequestIds?.Count ?? 0;
+
+        public double ProgressPercentage
+        {
+            get
+            {
+                if (TotalRequestsCount == 0) return 0;
+                return (double)CompletedRequestsCount / TotalRequestsCount * 100;
+            }
         }
 
         // Отображение статуса на русском
@@ -119,6 +155,30 @@ namespace GasLogisticsSystem.Models
                 if (Status == "Cancelled") return "#e74c3c"; // Красный
                 return "#95a5a6"; // Серый
             }
+        }
+
+        // Метод для обновления выполненных заявок
+        public void UpdateCompletedRequests(List<Request> allRequests)
+        {
+            if (allRequests == null || RequestIds == null) return;
+
+            CompletedRequestIds = allRequests
+                .Where(r => RequestIds.Contains(r.Id) && r.Status == "Completed")
+                .Select(r => r.Id)
+                .ToList();
+        }
+
+        // Метод для проверки, все ли заявки выполнены
+        public bool IsAllRequestsCompleted()
+        {
+            return TotalRequestsCount > 0 && CompletedRequestsCount == TotalRequestsCount;
+        }
+
+        // Метод для получения списка невыполненных заявок
+        public List<int> GetPendingRequestIds()
+        {
+            if (RequestIds == null) return new List<int>();
+            return RequestIds.Except(CompletedRequestIds).ToList();
         }
     }
 }

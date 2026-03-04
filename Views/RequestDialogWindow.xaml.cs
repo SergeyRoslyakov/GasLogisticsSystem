@@ -17,11 +17,16 @@ namespace GasLogisticsSystem.Views
         {
             InitializeComponent();
 
-            Counterparties = counterparties;
+            // Убедитесь, что коллекция присваивается и не null
+            Counterparties = counterparties ?? new ObservableCollection<Counterparty>();
+
+            // Добавьте отладку
+            System.Diagnostics.Debug.WriteLine($"RequestDialogWindow: получено {Counterparties.Count} контрагентов");
+
             Statuses = new ObservableCollection<string>
-            {
-                "New", "Confirmed", "UnderReview", "InRoute", "Completed", "Cancelled"
-            };
+    {
+        "New", "Confirmed", "UnderReview", "InRoute", "Completed", "Cancelled"
+    };
 
             if (existingRequest != null)
             {
@@ -41,6 +46,20 @@ namespace GasLogisticsSystem.Views
             DataContext = this;
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            System.Diagnostics.Debug.WriteLine("=== RequestDialogWindow загружен ===");
+            System.Diagnostics.Debug.WriteLine($"Counterparties.Count: {Counterparties?.Count ?? 0}");
+
+            if (Counterparties != null && Counterparties.Count > 0)
+            {
+                System.Diagnostics.Debug.WriteLine($"Первый контрагент: {Counterparties[0].Name}");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine("⚠️ Коллекция Counterparties пуста или null!");
+            }
+        }
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
             // Проверка обязательных полей

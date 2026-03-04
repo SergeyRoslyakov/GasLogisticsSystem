@@ -145,17 +145,22 @@ namespace GasLogisticsSystem.ViewModels
             {
                 var counterparties = await _databaseService.GetAllCounterpartiesAsync();
                 Counterparties.Clear();
-
                 foreach (var counterparty in counterparties.OrderBy(c => c.Name))
                 {
                     Counterparties.Add(counterparty);
                 }
 
-                Console.WriteLine($"✅ Загружено контрагентов: {Counterparties.Count}");
+                System.Diagnostics.Debug.WriteLine($"✅ Загружено контрагентов: {Counterparties.Count}");
+
+                // Если контрагентов нет, добавьте тестовые данные
+                if (Counterparties.Count == 0)
+                {
+                    System.Diagnostics.Debug.WriteLine("⚠️ Контрагенты не найдены в БД!");
+                }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Ошибка загрузки контрагентов: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"❌ Ошибка загрузки контрагентов: {ex.Message}");
             }
         }
 

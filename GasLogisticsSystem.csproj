@@ -193,6 +193,8 @@
     <Compile Include="Converters\AvailabilityConverters.cs" />
     <Compile Include="Converters\BooleanToVisibilityConverter.cs" />
     <Compile Include="Converters\RoleToVisibilityConverter.cs" />
+    <Compile Include="Converters\StatusToColorConverter.cs" />
+    <Compile Include="Converters\StatusToVisibilityConverter.cs" />
     <Compile Include="Converters\TypeConverters.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Services\AuthService.cs" />
@@ -242,6 +244,9 @@
     </Compile>
     <Compile Include="Views\RouteDialogWindow.xaml.cs">
       <DependentUpon>RouteDialogWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RouteRequestsWindow.xaml.cs">
+      <DependentUpon>RouteRequestsWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\RoutesView.xaml.cs">
       <DependentUpon>RoutesView.xaml</DependentUpon>
@@ -328,6 +333,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\RouteDialogWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\RouteRequestsWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

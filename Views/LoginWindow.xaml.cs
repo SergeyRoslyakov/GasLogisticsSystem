@@ -13,10 +13,6 @@ namespace GasLogisticsSystem.Views
         {
             InitializeComponent();
             _authService = authService;
-
-            // Для удобства тестирования
-            UsernameBox.Text = "admin";
-            PasswordBox.Password = "admin123";
         }
 
         private async void LoginButton_Click(object sender, RoutedEventArgs e)

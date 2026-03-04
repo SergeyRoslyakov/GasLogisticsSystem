@@ -121,3 +121,5 @@ C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\RouteDialogWindow
 C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\RouteDialogWindow.g.cs
 C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\CompleteRequestDialog.baml
 C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\CompleteRequestDialog.g.cs
+C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\RouteRequestsWindow.g.cs
+C:\Users\Nexus\source\repos\GasLogisticsSystem\obj\Debug\Views\RouteRequestsWindow.baml

@@ -86,6 +86,17 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:AvailabilityToColorConverter x:Key="AvailabilityToColorConverter"/>
+        <converters:AvailabilityToTextConverter x:Key="AvailabilityToTextConverter"/>
+        <converters:RoleToVisibilityConverter x:Key="RoleToVisibilityConverter"/>
+        <converters:BooleanToColorConverter x:Key="BooleanToColorConverter"/>
+        <converters:TypeToTextConverter x:Key="TypeToTextConverter"/>
+        <converters:BlockedToTextConverter x:Key="BlockedToTextConverter"/>
+
+        <!-- НОВЫЙ КОНВЕРТЕР -->
+        <converters:StatusToVisibilityConverter x:Key="StatusToVisibilityConverter"/>
+        <converters:StatusToColorConverter x:Key="StatusToColorConverter"/>
 
         <!-- Стиль для ScrollViewer -->
         <Style TargetType="ScrollViewer">
